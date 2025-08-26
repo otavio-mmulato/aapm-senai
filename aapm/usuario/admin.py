@@ -1,3 +1,9 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Modalidade, Aluno
+
+class UsuarioAdmin(admin.ModelAdmin):
+    list_display = ('nome', 'turma', 'telefone', 'email', 'modalidade', 'socio', 'faz_parte_do_time', 'nome_do_time')
+
+admin.site.register(Modalidade)
+admin.site.register(Aluno, UsuarioAdmin)

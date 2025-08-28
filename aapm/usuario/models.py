@@ -16,5 +16,10 @@ class Aluno(models.Model):
     faz_parte_do_time = models.BooleanField(default=False)
     nome_do_time = models.CharField(max_length=100, blank=True, null=True)
 
+class Galeria(models.Model):
+    titulo = models.CharField(max_length=100)
+    imagem = models.ImageField(upload_to='galeria/')
+    criado_em = models.DateTimeField(auto_now_add=True)
+
     def __str__(self):
         return self.nome

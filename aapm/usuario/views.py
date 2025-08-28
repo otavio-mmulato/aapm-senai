@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from .models import Modalidade, Aluno
-from .serializers import ModalidadeSerializer, AlunoSerializer
+from .models import Modalidade, Aluno, Galeria
+from .serializers import ModalidadeSerializer, AlunoSerializer, GaleriaSerializer
 from rest_framework import generics
 
 class ModalidadeList(generics.ListCreateAPIView):
@@ -18,3 +18,11 @@ class AlunoList(generics.ListCreateAPIView):
 class AlunoDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Aluno.objects.all()
     serializer_class = AlunoSerializer
+
+class GaleriaList(generics.ListCreateAPIView):
+    queryset = Galeria.objects.all()
+    serializer_class = GaleriaSerializer
+
+class GaleriaDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Galeria.objects.all()
+    serializer_class = GaleriaSerializer
